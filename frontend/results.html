@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a><nav class="sidebar-links"><a class="sidebar-link" href="dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">New Application</a><a class="sidebar-link" href="history.html">My History</a><a class="sidebar-link active" href="results.html">Results</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Prediction Results</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <div id="decisionBanner" class="decision-banner decision-approved"><strong>APPROVED</strong><span>Intelligent decision summary</span></div>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <div class="card gauge-wrap"><canvas id="creditGauge" width="360" height="220"></canvas></div>
+          <div class="grid result-grid">
+            <div class="card"><p>Default Probability</p><h3 id="defaultProbability">0%</h3></div>
+            <div class="card"><p>Risk Tier</p><h3 id="riskTier">-</h3></div>
+            <div class="card"><p>Interest Rate</p><h3 id="interestRate">-</h3></div>
+            <div class="card"><p>Monthly EMI</p><h3 id="monthlyEmi">-</h3></div>
+          </div>
+        </section>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <div class="card"><h3>Top Risk Factors</h3><canvas id="shapChart"></canvas></div>
+          <div class="card"><h3>Improvement Tips</h3><ul id="tipsList" class="tips-list"></ul></div>
+        </section>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>What-If Simulator</h3>
+            <div class="range-wrap"><label>Income <span id="incomeSliderValue"></span></label><input id="incomeSlider" type="range" min="120000" max="2000000" value="500000" step="10000"></div>
+            <div class="range-wrap"><label>Loan Amount <span id="loanSliderValue"></span></label><input id="loanSlider" type="range" min="50000" max="5000000" value="400000" step="10000"></div>
+            <div class="action-row"><button id="recalculateBtn" class="btn btn-primary">Recalculate</button><div id="whatIfPreview" class="badge badge-primary">Adjust sliders to simulate</div></div>
+          </div>
+          <div class="card">
+            <h3>Next Actions</h3>
+            <div class="action-row">
+              <button id="downloadPdfBtn" class="btn btn-secondary">Download PDF Report</button>
+              <a class="btn btn-primary" href="apply.html">New Application</a>
+              <a class="btn btn-outline" href="history.html">View All History</a>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/results.js"></script>
+</body>
+</html>

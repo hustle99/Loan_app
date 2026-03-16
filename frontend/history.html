@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/tables.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a><nav class="sidebar-links"><a class="sidebar-link" href="dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">New Application</a><a class="sidebar-link active" href="history.html">My History</a><a class="sidebar-link" href="reports.html">Reports</a><a class="sidebar-link" href="profile.html">My Profile</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Application History</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <div class="card">
+          <div class="filter-bar">
+            <select id="statusFilter" class="form-select"><option value="">All status</option><option value="APPROVED">Approved</option><option value="REVIEW REQUIRED">Review Required</option><option value="DECLINED">Declined</option></select>
+            <input id="fromDate" class="form-control" type="date">
+            <input id="toDate" class="form-control" type="date">
+            <input id="searchInput" class="form-control" type="search" placeholder="Search ID or risk tier">
+            <button id="resetFiltersBtn" class="btn btn-outline">Reset</button>
+          </div>
+          <div class="action-row" style="justify-content:flex-end;margin-bottom:16px;">
+            <button id="exportExcelBtn" class="btn btn-secondary">Export Excel</button>
+            <button id="exportCsvBtn" class="btn btn-outline">Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Date</th><th>Amount</th><th>Score</th><th>Decision</th><th>Risk Tier</th><th>Actions</th></tr></thead>
+              <tbody id="historyTableBody"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="prevPageBtn" class="btn btn-outline">Previous</button>
+            <span id="pageIndicator" class="badge badge-primary">Page 1</span>
+            <button id="nextPageBtn" class="btn btn-outline">Next</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="detailModal" class="modal">
+    <div class="modal-content card">
+      <div class="action-row" style="justify-content:space-between;"><h3>Application Details</h3><button class="btn btn-outline" onclick="hideModal('detailModal')">Close</button></div>
+      <div id="detailContent"></div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

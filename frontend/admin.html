@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/tables.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a><nav class="sidebar-links"><a class="sidebar-link" href="dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">New Application</a><a class="sidebar-link" href="history.html">My History</a><a class="sidebar-link" href="reports.html">Reports</a><a class="sidebar-link" href="profile.html">My Profile</a><a class="sidebar-link active" href="admin.html">Admin Panel</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Admin Panel</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <section class="grid grid-3 summary-grid">
+          <div class="card"><p>Total Users</p><h3 id="adminUsersCount">0</h3></div>
+          <div class="card"><p>Total Applications</p><h3 id="adminAppsCount">0</h3></div>
+          <div class="card"><p>Approval Rate</p><h3 id="adminApprovalRate">0%</h3></div>
+          <div class="card"><p>Default Rate</p><h3 id="adminDefaultRate">0%</h3></div>
+          <div class="card"><p>Model AUC / Avg Score</p><h3 id="adminAvgScore">0</h3></div>
+          <div class="card"><p>System Status</p><h3 id="adminSystemStatus">Healthy</h3></div>
+        </section>
+
+        <section class="card" style="margin-top:20px;">
+          <div class="tabs">
+            <button class="tab-btn active" data-tab-target="usersTab">Users</button>
+            <button class="tab-btn" data-tab-target="applicationsTab">Applications</button>
+            <button class="tab-btn" data-tab-target="modelTab">Model</button>
+            <button class="tab-btn" data-tab-target="logsTab">Logs</button>
+            <button class="tab-btn" data-tab-target="settingsTab">Settings</button>
+          </div>
+
+          <div id="usersTab" class="tab-panel active">
+            <div class="table-wrap"><table><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="adminUsersBody"></tbody></table></div>
+          </div>
+
+          <div id="applicationsTab" class="tab-panel">
+            <div class="table-wrap"><table><thead><tr><th>ID</th><th>Date</th><th>Loan Amount</th><th>Score</th><th>Decision</th><th>Actions</th></tr></thead><tbody id="adminApplicationsBody"></tbody></table></div>
+          </div>
+
+          <div id="modelTab" class="tab-panel">
+            <div class="grid grid-2">
+              <div class="card">
+                <p>Best Model</p><h3 id="modelName">-</h3>
+                <p>AUC</p><h3 id="modelAuc">0</h3>
+                <p>Last Trained</p><h3 id="lastTrainedAt" style="font-size:18px;">-</h3>
+              </div>
+              <div class="card">
+                <p>Accuracy</p><h3 id="modelAccuracy">0</h3>
+                <p>Precision</p><h3 id="modelPrecision">0</h3>
+                <p>Recall</p><h3 id="modelRecall">0</h3>
+              </div>
+            </div>
+            <div class="progress" style="margin-top:16px;"><div id="trainingProgress" class="progress-bar" style="width:0;"></div></div>
+            <button id="retrainModelBtn" class="btn btn-primary" style="margin-top:16px;">Retrain Model</button>
+          </div>
+
+          <div id="logsTab" class="tab-panel">
+            <div class="table-wrap"><table><thead><tr><th>User</th><th>Action</th><th>Details</th><th>IP Address</th><th>Time</th></tr></thead><tbody id="auditLogsBody"></tbody></table></div>
+          </div>
+
+          <div id="settingsTab" class="tab-panel form-grid">
+            <div class="form-group"><label class="form-label">Approval Threshold</label><input id="approvalThreshold" class="form-control" type="number" min="0" max="1" step="0.01"></div>
+            <div class="form-group"><label class="form-label">Max Loan Amount</label><input id="maxLoanAmount" class="form-control" type="number"></div>
+            <div class="form-group"><label class="form-label">Min Income</label><input id="minIncome" class="form-control" type="number"></div>
+            <button id="saveSettingsBtn" class="btn btn-primary">Save Settings</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

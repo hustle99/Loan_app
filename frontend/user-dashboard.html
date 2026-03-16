@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | Loan App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/navbar.css"><link rel="stylesheet" href="css/tables.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell"><aside class="sidebar"><a class="brand" href="user-dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>Indian Loan System</span></a><nav class="sidebar-links"><a class="sidebar-link active" href="user-dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">Apply</a><a class="sidebar-link" href="history.html">History</a><a class="sidebar-link" href="documents.html">Documents</a><a class="sidebar-link" href="profile.html">Profile</a><button class="sidebar-link" data-logout>Logout</button></nav></aside><div class="content-shell"><header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Namaste, <span data-user-name></span>!</h2><div class="avatar" data-user-avatar></div></div></header><div class="topbar-spacer"></div><main class="page-main"><section class="card"><h3>Active Applications</h3><p class="muted">Use the status page to track your current loan journey and upload documents once approved.</p><div class="action-row"><a class="btn btn-primary" href="apply.html">Quick Apply</a><a class="btn btn-outline" href="history.html">View History</a></div></section><section id="activeApplications" class="grid grid-2" style="margin-top:20px;"></section><section class="card" style="margin-top:20px;"><h3>My Notifications</h3><div id="notificationList"></div></section></main></div></div>
+  <script src="js/config.js"></script><script src="js/utils.js"></script><script src="js/auth.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>

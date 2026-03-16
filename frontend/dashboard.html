@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/tables.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a>
+      <nav class="sidebar-links">
+        <a class="sidebar-link active" href="dashboard.html"><i class="fa-solid fa-chart-line"></i>Dashboard</a>
+        <a class="sidebar-link" href="apply.html"><i class="fa-solid fa-file-pen"></i>New Application</a>
+        <a class="sidebar-link" href="history.html"><i class="fa-solid fa-clock-rotate-left"></i>My History</a>
+        <a class="sidebar-link" href="reports.html"><i class="fa-solid fa-chart-pie"></i>Reports</a>
+        <a class="sidebar-link" href="profile.html"><i class="fa-solid fa-user"></i>My Profile</a>
+        <a class="sidebar-link" data-admin-only href="admin.html"><i class="fa-solid fa-user-shield"></i>Admin Panel</a>
+        <button class="sidebar-link" data-logout><i class="fa-solid fa-right-from-bracket"></i>Logout</button>
+      </nav>
+    </aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner">
+        <button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+        <h2>Dashboard</h2>
+        <div class="topbar-right">
+          <div class="topbar-menu">
+            <button id="notifToggle" class="icon-btn"><i class="fa-regular fa-bell"></i></button>
+            <span id="notificationCount" class="badge badge-danger" style="position:absolute;top:-4px;right:-4px;">0</span>
+            <div id="notifPanel" class="notif-panel"><div id="notificationList"></div></div>
+          </div>
+          <div class="avatar" data-user-avatar></div>
+          <div><strong data-user-name></strong><div class="muted">Authenticated user</div></div>
+        </div>
+      </div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <section class="stats-grid">
+          <div class="card stat-tile"><p>Total Applications</p><h3 id="totalApplications">0</h3></div>
+          <div class="card stat-tile"><p>Approved</p><h3 id="approvedCount">0</h3></div>
+          <div class="card stat-tile"><p>Declined</p><h3 id="declinedCount">0</h3></div>
+          <div class="card stat-tile"><p>Avg Credit Score</p><h3 id="avgCreditScore">0</h3></div>
+        </section>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <div class="card chart-box"><h3>Monthly Applications</h3><canvas id="monthlyChart"></canvas></div>
+          <div class="card chart-box"><h3>Risk Distribution</h3><canvas id="riskChart"></canvas></div>
+        </section>
+        <section class="card" style="margin-top:20px;">
+          <div class="action-row" style="justify-content:space-between;"><h3>Recent Applications</h3><a class="btn btn-outline" href="history.html">View all</a></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Date</th><th>Amount</th><th>Score</th><th>Decision</th><th>Action</th></tr></thead>
+              <tbody id="recentApplicationsBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="globalLoading" class="loading-overlay"><div class="spinner"></div></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

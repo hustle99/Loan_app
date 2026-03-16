@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply | Indian Loan System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="user-dashboard.html"><span class="brand-mark">₹</span><span>Indian Loan System</span></a><nav class="sidebar-links"><a class="sidebar-link" href="user-dashboard.html">Dashboard</a><a class="sidebar-link active" href="apply.html">Apply</a><a class="sidebar-link" href="history.html">History</a><a class="sidebar-link" href="documents.html">Documents</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Indian Loan Application</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <div class="card">
+          <div class="progress"><div id="progressBar" class="progress-bar" style="width:16.6%;"></div></div>
+          <div class="step-indicators">
+            <div class="step-pill active" data-step-pill="1">Personal</div><div class="step-pill" data-step-pill="2">Contact</div><div class="step-pill" data-step-pill="3">Employment</div><div class="step-pill" data-step-pill="4">Financial</div><div class="step-pill" data-step-pill="5">Loan</div><div class="step-pill" data-step-pill="6">Review</div>
+          </div>
+
+          <section data-step="1" class="form-grid">
+            <div class="form-row"><div class="form-group"><label class="form-label">Full Name</label><input id="full_name" class="form-control"></div><div class="form-group"><label class="form-label">Date of Birth</label><input id="date_of_birth" class="form-control" type="date"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Age</label><input id="age" class="form-control" type="number"></div><div class="form-group"><label class="form-label">Gender</label><select id="gender" class="form-select"><option>Male</option><option>Female</option><option>Other</option></select></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Marital Status</label><select id="marital_status" class="form-select"><option>Single</option><option>Married</option><option>Divorced</option><option>Widowed</option></select></div><div class="form-group"><label class="form-label">Dependents</label><input id="dependents" class="form-control" type="number" value="0"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Father/Spouse Name</label><input id="father_spouse" class="form-control"></div><div class="form-group"><label class="form-label">Mother Name</label><input id="mother_name" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Nationality</label><select id="nationality" class="form-select"><option>Indian</option><option>NRI</option></select></div><div class="form-group"><label class="form-label">Caste Category</label><select id="caste_category" class="form-select"><option>General</option><option>OBC</option><option>SC</option><option>ST</option></select></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">PAN</label><input id="pan_card_number" class="form-control" maxlength="10"></div><div class="form-group"><label class="form-label">Aadhaar</label><input id="aadhaar_number" class="form-control" maxlength="12"></div></div>
+            <div class="actions-row"><span></span><button class="btn btn-primary" type="button" onclick="nextStep()">Next</button></div>
+          </section>
+
+          <section data-step="2" class="form-grid" style="display:none;">
+            <div class="form-row"><div class="form-group"><label class="form-label">Address Line 1</label><input id="current_address_line_1" class="form-control"></div><div class="form-group"><label class="form-label">Address Line 2</label><input id="current_address_line_2" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">City</label><input id="city" class="form-control"></div><div class="form-group"><label class="form-label">State</label><input id="state" class="form-control" placeholder="Maharashtra"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">PIN Code</label><input id="pin_code" class="form-control" maxlength="6"></div><div class="form-group"><label class="form-label">Residence Type</label><select id="residence_type" class="form-select"><option>Owned</option><option>Rented</option><option>Family Owned</option></select></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Years at Address</label><input id="years_at_current_address" class="form-control" type="number"></div><div class="form-group"><label class="form-label">Mobile</label><input id="mobile_number" class="form-control" maxlength="10"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Alternate Mobile</label><input id="alternate_mobile_number" class="form-control" maxlength="10"></div><div class="form-group"><label class="form-label">Email</label><input id="email_address" class="form-control" type="email"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Emergency Contact Name</label><input id="emergency_contact_name" class="form-control"></div><div class="form-group"><label class="form-label">Emergency Contact Number</label><input id="emergency_contact_number" class="form-control" maxlength="10"></div></div>
+            <div class="actions-row"><button class="btn btn-outline" type="button" onclick="prevStep()">Previous</button><button class="btn btn-primary" type="button" onclick="nextStep()">Next</button></div>
+          </section>
+
+          <section data-step="3" class="form-grid" style="display:none;">
+            <div class="form-row"><div class="form-group"><label class="form-label">Employment Type</label><select id="employment_type" class="form-select"><option>Salaried</option><option>Self Employed</option><option>Business Owner</option><option>Farmer</option><option>Retired</option><option>Student</option><option>Unemployed</option></select></div><div class="form-group"><label class="form-label">Company Name</label><input id="company_name" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Company Type</label><select id="company_type" class="form-select"><option>Government</option><option>PSU</option><option>Private</option><option>MNC</option><option>NGO</option></select></div><div class="form-group"><label class="form-label">Designation</label><input id="designation" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Work Experience (Years)</label><input id="work_experience_years" class="form-control" type="number"></div><div class="form-group"><label class="form-label">Work Experience (Months)</label><input id="work_experience_months" class="form-control" type="number"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Total Work Experience</label><input id="total_work_experience_years" class="form-control" type="number"></div><div class="form-group"><label class="form-label">Office Address</label><input id="office_address" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Office PIN</label><input id="office_pin_code" class="form-control" maxlength="6"></div><div class="form-group"><label class="form-label">Monthly Income ₹</label><input id="monthly_income" class="form-control" type="number"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Other Monthly Income ₹</label><input id="other_monthly_income" class="form-control" type="number" value="0"></div><div class="form-group"><label class="form-label">Existing EMI Obligations ₹</label><input id="existing_emi_obligations" class="form-control" type="number" value="0"></div></div>
+            <div class="actions-row"><button class="btn btn-outline" type="button" onclick="prevStep()">Previous</button><button class="btn btn-primary" type="button" onclick="nextStep()">Next</button></div>
+          </section>
+
+          <section data-step="4" class="form-grid" style="display:none;">
+            <div class="form-row"><div class="form-group"><label class="form-label">Bank Name</label><input id="bank_name" class="form-control"></div><div class="form-group"><label class="form-label">Account Number</label><input id="bank_account_number" class="form-control"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">IFSC Code</label><input id="ifsc_code" class="form-control"></div><div class="form-group"><label class="form-label">Account Type</label><select id="account_type" class="form-select"><option>Savings</option><option>Current</option><option>Salary</option></select></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Years With Bank</label><input id="years_with_bank" class="form-control" type="number"></div><div class="form-group"><label class="form-label">CIBIL Score</label><input id="cibil_score" class="form-control" type="number" min="300" max="900"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Total Outstanding Loans ₹</label><input id="total_outstanding_loans" class="form-control" type="number" value="0"></div><div class="form-group"><label class="form-label">Credit Card Limit ₹</label><input id="credit_card_limit" class="form-control" type="number" value="0"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Credit Card Outstanding ₹</label><input id="credit_card_outstanding" class="form-control" type="number" value="0"></div><div class="form-group"><label class="form-label">Monthly EMI Existing Loans ₹</label><input id="monthly_emi_existing_loans" class="form-control" type="number" value="0"></div></div>
+            <div class="actions-row"><button class="btn btn-outline" type="button" onclick="prevStep()">Previous</button><button class="btn btn-primary" type="button" onclick="nextStep()">Next</button></div>
+          </section>
+
+          <section data-step="5" class="form-grid" style="display:none;">
+            <div class="form-row"><div class="form-group"><label class="form-label">Loan Type</label><select id="loan_type" class="form-select"><option>Personal Loan</option><option>Home Loan</option><option>Car Loan</option><option>Education Loan</option><option>Gold Loan</option><option>Business Loan</option><option>Agricultural Loan</option><option>Loan Against Property</option><option>Two Wheeler Loan</option><option>Consumer Durable Loan</option></select></div><div class="form-group"><label class="form-label">Loan Amount ₹</label><input id="loan_amount_required" class="form-control" type="number" min="10000" max="10000000"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Loan Purpose</label><input id="loan_purpose" class="form-control"></div><div class="form-group"><label class="form-label">Loan Tenure (months)</label><input id="loan_tenure_months" class="form-control" type="number" value="24"></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Preferred EMI Date</label><input id="preferred_emi_date" class="form-control" type="number" min="1" max="28" value="5"></div><div class="form-group"><label class="form-label">Collateral</label><select id="collateral_security" class="form-select"><option>None</option><option>Property</option><option>Gold</option><option>Fixed Deposit</option><option>Vehicle</option><option>Insurance Policy</option></select></div></div>
+            <div class="form-row"><div class="form-group"><label class="form-label">Collateral Value ₹</label><input id="collateral_value" class="form-control" type="number" value="0"></div><div class="form-group"><label class="form-label">Co-applicant?</label><select id="co_applicant" class="form-select"><option value="false">No</option><option value="true">Yes</option></select></div></div>
+            <div class="card"><strong>EMI Preview:</strong> <span id="emiPreview">₹0</span></div>
+            <div class="actions-row"><button class="btn btn-outline" type="button" onclick="prevStep()">Previous</button><button class="btn btn-primary" type="button" onclick="nextStep()">Next</button></div>
+          </section>
+
+          <section data-step="6" class="form-grid" style="display:none;">
+            <div class="card"><h3>Review and Submit</h3><p class="muted">Your application will first go through AI review and then admin decision. Final approval remains with the loan officer.</p><div id="reviewSummary"></div></div>
+            <label><input id="declaration_accepted" type="checkbox"> I declare all information is true and correct.</label>
+            <div class="form-group"><label class="form-label">E-signature</label><input id="e_signature" class="form-control"></div>
+            <div class="actions-row"><button class="btn btn-outline" type="button" onclick="prevStep()">Previous</button><div class="action-row"><button class="btn btn-secondary" type="button" onclick="submitApplication(true)">Save as Draft</button><button class="btn btn-primary" type="button" onclick="submitApplication(false)">Submit Application</button></div></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="globalLoading" class="loading-overlay"><div class="spinner"></div></div>
+  <script src="js/config.js"></script><script src="js/utils.js"></script><script src="js/auth.js"></script><script src="js/apply.js"></script>
+</body>
+</html>

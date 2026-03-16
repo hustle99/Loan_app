@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+</head>
+<body class="auth-page">
+  <div class="card auth-card">
+    <div class="auth-logo"><i class="fa-solid fa-user-plus"></i></div>
+    <h1>Create account</h1>
+    <p class="muted">Create your Indian banking loan account with mobile and PAN verification.</p>
+    <form id="registerForm" class="form-grid">
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <input class="form-control" type="text" name="full_name" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Mobile Number</label>
+        <input class="form-control" type="text" name="mobile_number" required maxlength="10">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-control" type="email" name="email" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">PAN Number</label>
+        <input class="form-control" type="text" name="pan_number" required maxlength="10" placeholder="ABCDE1234F">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-inline">
+          <input id="registerPassword" class="form-control" type="password" name="password" required>
+          <button type="button" class="toggle-password" data-target="registerPassword"><i class="fa-regular fa-eye"></i></button>
+        </div>
+        <div class="strength-meter"><span></span></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm password</label>
+        <input class="form-control" type="password" name="confirm_password" required>
+      </div>
+      <label><input type="checkbox" name="terms"> I agree to the terms, privacy policy, and mock OTP verification flow.</label>
+      <button class="btn btn-primary" type="submit">Register</button>
+      <p class="muted">Already have an account? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+  <div id="globalLoading" class="loading-overlay"><div class="spinner"></div></div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

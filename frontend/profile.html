@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a><nav class="sidebar-links"><a class="sidebar-link" href="dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">New Application</a><a class="sidebar-link" href="history.html">My History</a><a class="sidebar-link" href="reports.html">Reports</a><a class="sidebar-link active" href="profile.html">My Profile</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Profile</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <section class="grid grid-2">
+          <div class="card">
+            <div class="action-row">
+              <div class="avatar" data-user-avatar style="width:64px;height:64px;font-size:22px;"></div>
+              <div>
+                <h3 id="profileName" style="margin:0;"></h3>
+                <p id="profileEmail" class="muted"></p>
+                <span id="profileRole" class="badge badge-primary"></span>
+                <p class="muted">Member since <span id="profileJoined"></span></p>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <h3>My Statistics</h3>
+            <div class="grid grid-2">
+              <div><p>Total Applications</p><h3 id="myTotalApplications">0</h3></div>
+              <div><p>Approval Rate</p><h3 id="myApprovalRate">0%</h3></div>
+              <div><p>Best Credit Score</p><h3 id="myBestScore">0</h3></div>
+              <div><p>Last Application</p><h3 id="myLastApplication" style="font-size:18px;"></h3></div>
+            </div>
+          </div>
+        </section>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <form id="profileForm" class="card form-grid">
+            <h3>Edit Profile</h3>
+            <div class="form-group"><label class="form-label">Full Name</label><input id="profileFormName" class="form-control" type="text"></div>
+            <div class="form-group"><label class="form-label">Email</label><input id="profileFormEmail" class="form-control" type="email"></div>
+            <button class="btn btn-primary" type="submit">Save Changes</button>
+          </form>
+          <form id="passwordForm" class="card form-grid">
+            <h3>Change Password</h3>
+            <div class="form-group"><label class="form-label">Current Password</label><input id="currentPassword" class="form-control" type="password"></div>
+            <div class="form-group"><label class="form-label">New Password</label><input id="newPassword" class="form-control" type="password"></div>
+            <div class="form-group"><label class="form-label">Confirm Password</label><input id="confirmPassword" class="form-control" type="password"></div>
+            <button class="btn btn-primary" type="submit">Update Password</button>
+          </form>
+        </section>
+        <section class="card" style="margin-top:20px;">
+          <h3>Danger Zone</h3>
+          <p class="muted">Deleting your account permanently removes your applications and profile data.</p>
+          <button id="deleteAccountBtn" class="btn btn-danger">Delete Account</button>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="deleteAccountModal" class="modal">
+    <div class="modal-content card form-grid">
+      <h3>Confirm account deletion</h3>
+      <input id="deleteAccountPassword" class="form-control" type="password" placeholder="Enter password to confirm">
+      <div class="action-row"><button class="btn btn-outline" onclick="hideModal('deleteAccountModal')">Cancel</button><button id="confirmDeleteBtn" class="btn btn-danger">Delete Account</button></div>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

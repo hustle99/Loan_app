@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviewer Application Detail</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar">
+      <a class="brand" href="admin-dashboard.html"><span class="brand-mark">INR</span><span>Indian Loan System</span></a>
+      <nav class="sidebar-links">
+        <a class="sidebar-link" href="admin-dashboard.html">Dashboard</a>
+        <a class="sidebar-link" href="admin-applications.html">Applications</a>
+        <a class="sidebar-link active" href="admin-application-detail.html">Application Detail</a>
+      </nav>
+    </aside>
+    <div class="content-shell">
+      <header class="topbar">
+        <div class="topbar-inner">
+          <button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button>
+          <h2 id="applicationDetailTitle">Application Detail</h2>
+          <div class="avatar" data-user-avatar></div>
+        </div>
+      </header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Application And AI Summary</h3>
+            <div id="applicationDetailBody"></div>
+          </div>
+          <div class="card form-grid">
+            <h3>Reviewer Decision</h3>
+            <textarea id="adminRemarks" class="form-control" placeholder="Remarks"></textarea>
+            <input id="approvedAmountInput" class="form-control" type="number" placeholder="Approved amount">
+            <input id="approvedRateInput" class="form-control" type="number" placeholder="Approved rate">
+            <input id="approvedTenureInput" class="form-control" type="number" placeholder="Approved tenure">
+            <input id="processingFeeInput" class="form-control" type="number" placeholder="Processing fee">
+            <div class="action-row">
+              <button id="approveBtn" class="btn btn-success">Approve</button>
+              <button id="rejectBtn" class="btn btn-danger">Reject</button>
+              <button id="moreInfoBtn" class="btn btn-secondary">Request More Info</button>
+            </div>
+            <a id="openAiReportLink" class="btn btn-outline" href="ai-report.html">Open AI Report</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin-detail.js"></script>
+</body>
+</html>

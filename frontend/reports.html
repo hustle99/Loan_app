@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | RiskWise AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="page-shell">
+    <aside class="sidebar"><a class="brand" href="dashboard.html"><span class="brand-mark"><i class="fa-solid fa-building-columns"></i></span><span>RiskWise AI</span></a><nav class="sidebar-links"><a class="sidebar-link" href="dashboard.html">Dashboard</a><a class="sidebar-link" href="apply.html">New Application</a><a class="sidebar-link" href="history.html">My History</a><a class="sidebar-link active" href="reports.html">Reports</a><a class="sidebar-link" href="profile.html">My Profile</a><a class="sidebar-link" data-admin-only href="admin.html">Admin Panel</a></nav></aside>
+    <div class="content-shell">
+      <header class="topbar"><div class="topbar-inner"><button class="icon-btn mobile-menu-btn"><i class="fa-solid fa-bars"></i></button><h2>Reports</h2><div class="avatar" data-user-avatar></div></div></header>
+      <div class="topbar-spacer"></div>
+      <main class="page-main">
+        <div class="card">
+          <div class="form-row">
+            <input id="reportFromDate" class="form-control" type="date">
+            <input id="reportToDate" class="form-control" type="date">
+          </div>
+        </div>
+        <section class="stats-grid" style="margin-top:20px;">
+          <div class="card"><p>Total Applications</p><h3 id="summaryTotalApplications">0</h3></div>
+          <div class="card"><p>Approval Rate</p><h3 id="summaryApprovalRate">0%</h3></div>
+          <div class="card"><p>Default Rate</p><h3 id="summaryDefaultRate">0%</h3></div>
+          <div class="card"><p>Avg Score</p><h3 id="summaryAvgScore">0</h3></div>
+        </section>
+        <section class="grid grid-2" style="margin-top:20px;">
+          <div class="card"><h3>Monthly Applications</h3><canvas id="reportsMonthlyChart"></canvas></div>
+          <div class="card"><h3>Risk Distribution</h3><canvas id="reportsRiskChart"></canvas></div>
+          <div class="card"><h3>Income vs Approval</h3><canvas id="incomeScatterChart"></canvas></div>
+          <div class="card"><h3>Age Group Analysis</h3><canvas id="ageChart"></canvas></div>
+        </section>
+        <section class="card" style="margin-top:20px;">
+          <h3>Default Rate Trend</h3>
+          <canvas id="defaultTrendChart"></canvas>
+          <div class="action-row" style="margin-top:16px;">
+            <button id="exportReportPdfBtn" class="btn btn-secondary">Export PDF</button>
+            <button id="exportReportExcelBtn" class="btn btn-outline">Export Excel</button>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
